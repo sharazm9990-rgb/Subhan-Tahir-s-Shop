@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+/* Header */
+header{
+background:red;
+padding:15px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+/* Container */
+.container{
+max-width:800px;
+margin:20px auto;
+background:#1e1e1e;
+padding:15px;
+border-radius:10px;
+}
+
+/* Order Box */
+.order{
+background:#2a2a2a;
+padding:10px;
+margin-bottom:10px;
+border-radius:8px;
+}
+
+button{
+background:#ff3c3c;
+border:none;
+color:white;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff1a1a;
+}
+
+/* NAV */
+nav{
+text-align:center;
+padding:10px;
+background:#111;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>🧑‍💻 Admin Panel - Orders</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="checkout.html">Checkout</a>
+<a href="admin.html">Admin</a>
+</nav>
+
+<div class="container">
+
+<h3>📦 Customer Orders</h3>
+
+<div id="orders"></div>
+
+<button onclick="clearOrders()">🗑️ Clear All Orders</button>
+
+</div>
+
+<script>
+// fake order system (checkout se data aata hai)
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+// show orders
+function showOrders(){
+let box = document.getElementById("orders");
+box.innerHTML = "";
+
+if(orders.length === 0){
+box.innerHTML = "<p>No Orders Found ❌</p>";
+return;
+}
+
+orders.forEach((o,i)=>{
+box.innerHTML += `
+<div class="order">
+<p><b>Name:</b> ${o.name}</p>
+<p><b>Phone:</b> ${o.phone}</p>
+<p><b>Address:</b> ${o.address}</p>
+<p><b>Items:</b> ${o.items}</p>
+<p><b>Total:</b> Rs ${o.total}</p>
+</div>
+`;
+});
+}
+
+// clear all
+function clearOrders(){
+localStorage.removeItem("orders");
+location.reload();
+}
+
+showOrders();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spare Parts - Products</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#0f0f0f,#1c1c1c);
+    color:white;
+}
+
+/* Top Bar */
+header{
+    background:#ff3c3c;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* Container */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+/* Product Card */
+.card{
+    background:#222;
+    border-radius:12px;
+    padding:10px;
+    text-align:center;
+    transition:0.3s;
+    box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:#2e2e2e;
+}
+
+.card img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card h3{
+    margin:10px 0 5px;
+}
+
+.price{
+    color:#00ff88;
+    font-weight:bold;
+}
+
+/* Button */
+.btn{
+    display:inline-block;
+    margin-top:8px;
+    padding:8px 12px;
+    background:#ff3c3c;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.btn:hover{
+    background:#ff1a1a;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Elite Mobile Spare Parts</header>
+
+<div class="container">
+
+    <div class="card">
+        <img src="https://via.placeholder.com/300x200" alt="">
+        <h3>iPhone Display</h3>
+        <p class="price">Rs 5,500</p>
+        <a href="#" class="btn">Buy Now</a>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/300x200" alt="">
+        <h3>Samsung Battery</h3>
+        <p class="price">Rs 2,200</p>
+        <a href="#" class="btn">Buy Now</a>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/300x200" alt="">
+        <h3>Charging Port</h3>
+        <p class="price">Rs 800</p>
+        <a href="#" class="btn">Buy Now</a>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/300x200" alt="">
+        <h3>Camera Lens</h3>
+        <p class="price">Rs 1,500</p>
+        <a href="#" class="btn">Buy Now</a>
+    </div>
+
+</div>
+
+</body>
+</html>
